@@ -1,0 +1,30 @@
+[project]
+name = "moldata-mcp"
+version = "0.1.0"
+description = "Deterministic, provenance-stamped MCP tools over PDB structures, ligands, small molecules and PCR oligos"
+readme = "README.md"
+authors = [{ name = "Vishal Raval" }]
+license = "MIT"
+requires-python = ">=3.12"
+dependencies = [
+    "gemmi==0.7.5",
+    "mcp==2.3.0",
+    "rdkit==2026.9.3",
+]
+
+[project.optional-dependencies]
+eval = [
+    "anthropic==2.20.0",
+]
+
+[project.scripts]
+moldata-mcp = "moldata_mcp.server:main"
+
+[build-system]
+requires = ["uv_build>=0.11.32,<0.12.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+]
