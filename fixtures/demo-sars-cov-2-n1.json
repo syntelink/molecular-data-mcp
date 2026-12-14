@@ -1,0 +1,8 @@
+{
+  "name": "demo-sars-cov-2-n1",
+  "synthetic": true,
+  "seed": 20261214,
+  "built_by": "scripts/make_fixtures.py",
+  "records": 11,
+  "note": "SYNTHETIC records built around the published CDC 2019-nCoV_N1 binding sites. They exercise the engine offline and say nothing about any real virus population or any real assay's performance."
+}
