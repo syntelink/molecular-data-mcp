@@ -11,6 +11,8 @@ claim.
 
 Status: **v0.1**. Four tools, 39 tests, works offline out of the box.
 
+Built and maintained by [Syntelink](https://syntelink.com).
+
 ## Why this exists
 
 Ask a model whether an assay still works against this month's sequences and it
@@ -139,6 +141,24 @@ Every result carries a block like this:
   "claim_limits": ["In-silico prediction only. It does not replace wet-lab reactivity testing.", "..."]
 }
 ```
+
+## How this relates to Syntelink AssayMonitor
+
+This repository is the method, published so it can be inspected and re-run.
+[Syntelink AssayMonitor](https://syntelink.com) is a commercial service built
+on the same ideas. They are deliberately different things:
+
+| | molecular-data-mcp (this repo) | Syntelink AssayMonitor |
+| --- | --- | --- |
+| What it is | An MCP server you run yourself | A monthly monitoring service |
+| Assays | Published panels, or your own, passed in per call | Customer panels, held per tenant |
+| Rules | Documented defaults you override per call | Locked reference profile, customer criteria with written rationale |
+| Output | JSON for an agent | Audit-ready report, evidence and a run record |
+| Scope | Scoring an assay against sequences you supply | Scheduled runs, retention, alerting and the paper trail |
+
+Nothing in this repository is a validated acceptance criterion, a regulatory
+deliverable, or a statement about how any product performs. If you need a
+monthly record you can hand to a reviewer, that is what the service is for.
 
 ## Safety
 
