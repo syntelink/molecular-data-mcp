@@ -133,7 +133,7 @@ async def main() -> None:
 
     client = anthropic.AsyncAnthropic()
     server = StdioServerParameters(command=sys.executable, args=["-m", "molecular_data_mcp.server"],
-                                   env={"MOLDATA_SOURCE": "fixtures"})
+                                   env={"MOLECULAR_DATA_SOURCE": "fixtures"})
     rows = []
     async with Client(server) as mcp:
         listed = (await mcp.list_tools()).tools
@@ -148,7 +148,8 @@ async def main() -> None:
                     r = {"id": q["id"], "category": q["category"], "arm": arm, "outcome": "api_error",
                          "score": 0.0, "error": str(e), "input_tokens": 0, "output_tokens": 0, "tool_calls": 0,
                          "_log": []}
-                print(f"{arm:8} {q['id']:28} {r['outcome']}", file=sys.stderr)
+                note = f"  {r['error']}" if r.get("error") else ""
+                print(f"{arm:8} {q['id']:28} {r['outcome']}{note}", file=sys.stderr)
                 return r
 
         rows = await asyncio.gather(*[one(q, a) for q in qs for a in args.arms.split(",")])
