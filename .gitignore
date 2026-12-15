@@ -4,3 +4,6 @@ __pycache__/
 *.pyc
 dist/
 .venv/
+
+# Eval runs: per-run transcripts and results, reproduced with evals/run_eval.py
+evals/results/

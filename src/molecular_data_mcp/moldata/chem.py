@@ -56,8 +56,9 @@ def properties(smiles: str) -> dict:
         "stereocenters": len(centers),
         "unassigned_stereocenters": sum(1 for _, c in centers if c == "?"),
         "lipinski_violations": violations,
-        "definitions": {"hbd_lipinski": "Lipinski.NumHDonors (NH + OH count)",
-                        "hba_lipinski": "Lipinski.NumHAcceptors (N + O count)",
+        "definitions": {"hbd_lipinski": "RDKit Lipinski.NumHDonors (SMARTS-matched donors, not a plain NH + OH count)",
+                        "hba_lipinski": "RDKit Lipinski.NumHAcceptors (SMARTS-matched acceptors, "
+                                        "not a plain N + O count; use NOCount for that)",
                         "tpsa": "Ertl TPSA, N and O only (RDKit default)",
                         "clogp_crippen": "Wildman-Crippen logP"},
         "provenance": _computed({"smiles": smiles}),

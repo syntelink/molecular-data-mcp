@@ -106,7 +106,9 @@ def q():
         hem["provenance"]["sha256"])
     for smi, name, field, label, tol in [
             (IMATINIB, "imatinib", "tpsa", "topological polar surface area (Ertl TPSA, N and O only)", 0.05),
-            (IMATINIB, "imatinib", "hba_lipinski", "number of Lipinski H-bond acceptors (count of N and O atoms)", 0),
+            (IMATINIB, "imatinib", "hba_lipinski",
+             "number of Lipinski H-bond acceptors (RDKit Lipinski.NumHAcceptors, which is not a plain "
+             "count of N and O atoms)", 0),
             (OSIMERTINIB, "osimertinib", "rotatable_bonds", "number of rotatable bonds (RDKit definition)", 0),
             (OSIMERTINIB, "osimertinib", "molecular_weight", "average molecular weight (g/mol)", 0.05),
             (OSIMERTINIB, "osimertinib", "clogp_crippen", "Wildman-Crippen cLogP", 0.05)]:

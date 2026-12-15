@@ -210,6 +210,47 @@ no tools, and grades by script. There is no LLM judge.
 Abstaining is scored separately from being wrong, so a change that made Claude
 more confident without making it more correct shows up as a regression.
 
+### Result
+
+Claude Opus 5.5, effort medium, 2026-12-15, all 40 questions in both arms:
+
+| Category | Without tools | With tools |
+|---|---|---|
+| PDB entry facts (15) | 13 correct, 2 abstained | 15 correct |
+| Obsolete entries (2) | 0 correct, 2 abstained | 2 correct |
+| Binding sites (6) | 0 correct, 6 abstained | 6 correct |
+| Chemistry (11) | 10 correct, 1 wrong | 10 correct, 1 wrong |
+| Oligo mismatches (6) | 0 correct, 6 not answered | 6 correct |
+| **All 40** | **23 correct, 1 wrong, 16 not answered** | **39 correct, 1 wrong** |
+
+Three things in that table matter more than the headline.
+
+**The model abstains rather than guesses, and the tools are what let it answer.**
+Without tools it declined 16 of 40 and got only one wrong, which is the right
+behaviour for a research question and also useless to the person who asked. The
+categories it could not do at all are the ones that need a specific residue set,
+a supersession record or a coordinate: exactly what a lookup is for.
+
+**Chemistry is the control, and it behaves like one.** RDKit descriptors are
+deterministic functions of a SMILES string, so a model that knows the definition
+can compute them. The tools neither helped nor hurt there, which is the result
+you want from a control group.
+
+**Both arms missed the same question, and it was the question's fault.** It asked
+for imatinib's Lipinski H-bond acceptors and glossed the term as "count of N and
+O atoms". Those are different quantities in RDKit: `NumHAcceptors` is 7 and
+`NOCount` is 8. Both arms answered 8, following the gloss, and were graded
+against 7. The wording is fixed; the number above is from the run before the fix,
+and that question has not been re-run.
+
+Four of the six no-tool oligo answers were policy refusals rather than
+abstentions, because questions about primer mismatches against a viral genome
+read as something they are not. They are counted as not answered above, not as
+knowledge failures. The with-tools arm answered all six.
+
+Reproduce it with the command below. The run cost a few dollars and took about
+three minutes; `evals/results/` is gitignored, so the transcripts stay local.
+
 ```bash
 export ANTHROPIC_API_KEY=...
 python evals/run_eval.py --limit 5 --arms tools   # smoke test
@@ -236,8 +277,7 @@ python scripts/build_fixtures.py  # rebuild the pinned PDB fixtures (needs netwo
 
 ## Roadmap
 
-v0.2: IEDB epitope lookup in `map_mutation_to_structure`, a published eval
-result in this README, and IVD questions added to the eval set alongside the
-structural ones.
+v0.2: IEDB epitope lookup in `map_mutation_to_structure`, and IVD questions
+added to the eval set alongside the structural ones.
 
 MIT licensed. Not affiliated with CDC, NCBI, RCSB, wwPDB, UniProt or EMBL-EBI.
