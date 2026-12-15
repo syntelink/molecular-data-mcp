@@ -1,0 +1,195 @@
+{
+ "snapshot": "20260101",
+ "snapshot_source": "RCSB PDB weekly snapshot, AWS Open Data Registry (s3://pdbsnapshots)",
+ "files": {
+  "data/monomers/components/AQ4.cif": {
+   "url": "https://pdbsnapshots.s3.us-west-2.amazonaws.com/20260101/pub/pdb/data/monomers/components.cif.gz",
+   "sha256": "6d1f5f2a0d4bb67a73fac1e44e8a1dc117a441e4a66f2820a68c53499aa034b0",
+   "bytes": 10829,
+   "extracted_from": {
+    "url": "https://pdbsnapshots.s3.us-west-2.amazonaws.com/20260101/pub/pdb/data/monomers/components.cif.gz",
+    "sha256": "4a487a587dd146bbfcf0c32de9fb057aef9345df63c15800bc344f7ae5f8c0ae",
+    "block": "data_AQ4"
+   }
+  },
+  "data/monomers/components/BTN.cif": {
+   "url": "https://pdbsnapshots.s3.us-west-2.amazonaws.com/20260101/pub/pdb/data/monomers/components.cif.gz",
+   "sha256": "9fff069dc9e0387d49c3ef62cab0867a10dae56274931a779fb87f377b9c11ea",
+   "bytes": 9167,
+   "extracted_from": {
+    "url": "https://pdbsnapshots.s3.us-west-2.amazonaws.com/20260101/pub/pdb/data/monomers/components.cif.gz",
+    "sha256": "4a487a587dd146bbfcf0c32de9fb057aef9345df63c15800bc344f7ae5f8c0ae",
+    "block": "data_BTN"
+   }
+  },
+  "data/monomers/components/CAU.cif": {
+   "url": "https://pdbsnapshots.s3.us-west-2.amazonaws.com/20260101/pub/pdb/data/monomers/components.cif.gz",
+   "sha256": "c3fa400c4079e9e9c1f89b3fe69df8b72e866e16875c0be0108a9131c1d0fecb",
+   "bytes": 9957,
+   "extracted_from": {
+    "url": "https://pdbsnapshots.s3.us-west-2.amazonaws.com/20260101/pub/pdb/data/monomers/components.cif.gz",
+    "sha256": "4a487a587dd146bbfcf0c32de9fb057aef9345df63c15800bc344f7ae5f8c0ae",
+    "block": "data_CAU"
+   }
+  },
+  "data/monomers/components/ETQ.cif": {
+   "url": "https://pdbsnapshots.s3.us-west-2.amazonaws.com/20260101/pub/pdb/data/monomers/components.cif.gz",
+   "sha256": "1e27720b43d0167ebbc34a3e852c16ac7c21783615c0f5acd23eb0791c1513f5",
+   "bytes": 9763,
+   "extracted_from": {
+    "url": "https://pdbsnapshots.s3.us-west-2.amazonaws.com/20260101/pub/pdb/data/monomers/components.cif.gz",
+    "sha256": "4a487a587dd146bbfcf0c32de9fb057aef9345df63c15800bc344f7ae5f8c0ae",
+    "block": "data_ETQ"
+   }
+  },
+  "data/monomers/components/HEM.cif": {
+   "url": "https://pdbsnapshots.s3.us-west-2.amazonaws.com/20260101/pub/pdb/data/monomers/components.cif.gz",
+   "sha256": "e8891c777e7a56b958194451bcc32108281878654b6d6f08916b142b0e73eaf9",
+   "bytes": 15801,
+   "extracted_from": {
+    "url": "https://pdbsnapshots.s3.us-west-2.amazonaws.com/20260101/pub/pdb/data/monomers/components.cif.gz",
+    "sha256": "4a487a587dd146bbfcf0c32de9fb057aef9345df63c15800bc344f7ae5f8c0ae",
+    "block": "data_HEM"
+   }
+  },
+  "data/monomers/components/MK1.cif": {
+   "url": "https://pdbsnapshots.s3.us-west-2.amazonaws.com/20260101/pub/pdb/data/monomers/components.cif.gz",
+   "sha256": "c1d46b02c24a3f7e6c089762a365c094078d9a00aee824131d75768d2805141a",
+   "bytes": 16973,
+   "extracted_from": {
+    "url": "https://pdbsnapshots.s3.us-west-2.amazonaws.com/20260101/pub/pdb/data/monomers/components.cif.gz",
+    "sha256": "4a487a587dd146bbfcf0c32de9fb057aef9345df63c15800bc344f7ae5f8c0ae",
+    "block": "data_MK1"
+   }
+  },
+  "data/monomers/components/OHT.cif": {
+   "url": "https://pdbsnapshots.s3.us-west-2.amazonaws.com/20260101/pub/pdb/data/monomers/components.cif.gz",
+   "sha256": "ee312e77e5f340a9c9730ac934244363f89ccbe8a9675201543b9bc1e762a4bd",
+   "bytes": 10647,
+   "extracted_from": {
+    "url": "https://pdbsnapshots.s3.us-west-2.amazonaws.com/20260101/pub/pdb/data/monomers/components.cif.gz",
+    "sha256": "4a487a587dd146bbfcf0c32de9fb057aef9345df63c15800bc344f7ae5f8c0ae",
+    "block": "data_OHT"
+   }
+  },
+  "data/monomers/components/STI.cif": {
+   "url": "https://pdbsnapshots.s3.us-west-2.amazonaws.com/20260101/pub/pdb/data/monomers/components.cif.gz",
+   "sha256": "2829bd3174ecf9e9dff3e76c080017fe5436858aa3d65756e4078615020a728c",
+   "bytes": 13561,
+   "extracted_from": {
+    "url": "https://pdbsnapshots.s3.us-west-2.amazonaws.com/20260101/pub/pdb/data/monomers/components.cif.gz",
+    "sha256": "4a487a587dd146bbfcf0c32de9fb057aef9345df63c15800bc344f7ae5f8c0ae",
+    "block": "data_STI"
+   }
+  },
+  "data/monomers/components/ZMA.cif": {
+   "url": "https://pdbsnapshots.s3.us-west-2.amazonaws.com/20260101/pub/pdb/data/monomers/components.cif.gz",
+   "sha256": "115fe216cd99b21ce6a642f922dd27e5b20b030e73a6ccc51cf2f67b610e1731",
+   "bytes": 8972,
+   "extracted_from": {
+    "url": "https://pdbsnapshots.s3.us-west-2.amazonaws.com/20260101/pub/pdb/data/monomers/components.cif.gz",
+    "sha256": "4a487a587dd146bbfcf0c32de9fb057aef9345df63c15800bc344f7ae5f8c0ae",
+    "block": "data_ZMA"
+   }
+  },
+  "data/status/obsolete.dat": {
+   "url": "https://pdbsnapshots.s3.us-west-2.amazonaws.com/20260101/pub/pdb/data/status/obsolete.dat",
+   "sha256": "a9de9d6f9f9197eb6c0265d0e784a0a8533c2038b1563e0361e3d79751f923f1",
+   "bytes": 157931
+  },
+  "data/structures/divided/mmCIF/ei/4eiy.cif.gz": {
+   "url": "https://pdbsnapshots.s3.us-west-2.amazonaws.com/20260101/pub/pdb/data/structures/divided/mmCIF/ei/4eiy.cif.gz",
+   "sha256": "b06a5416e93b29cf854527c51bbff624f57035aa566aacefd87c8953ca40f402",
+   "bytes": 199065
+  },
+  "data/structures/divided/mmCIF/er/3ert.cif.gz": {
+   "url": "https://pdbsnapshots.s3.us-west-2.amazonaws.com/20260101/pub/pdb/data/structures/divided/mmCIF/er/3ert.cif.gz",
+   "sha256": "68bc59ae715dbd9a35d1ffdd5002f1679042df98c34773857ca6c5bbbc707eeb",
+   "bytes": 66463
+  },
+  "data/structures/divided/mmCIF/hh/4hhb.cif.gz": {
+   "url": "https://pdbsnapshots.s3.us-west-2.amazonaws.com/20260101/pub/pdb/data/structures/divided/mmCIF/hh/4hhb.cif.gz",
+   "sha256": "f38119301caea7cd207144b80ed47648e96dfd8ace119acb4837857159682274",
+   "bytes": 187621
+  },
+  "data/structures/divided/mmCIF/hs/1hsg.cif.gz": {
+   "url": "https://pdbsnapshots.s3.us-west-2.amazonaws.com/20260101/pub/pdb/data/structures/divided/mmCIF/hs/1hsg.cif.gz",
+   "sha256": "4406bfd675bc07d1628b17f411a83f71a8dbf44d2965dfa6b74e6cc8e1c13f91",
+   "bytes": 54975
+  },
+  "data/structures/divided/mmCIF/ie/1iep.cif.gz": {
+   "url": "https://pdbsnapshots.s3.us-west-2.amazonaws.com/20260101/pub/pdb/data/structures/divided/mmCIF/ie/1iep.cif.gz",
+   "sha256": "b8e47f449cf3818f8ac3676a35ae87528dd22113206be33f21163eda07418331",
+   "bytes": 132698
+  },
+  "data/structures/divided/mmCIF/ig/6ig1.cif.gz": {
+   "url": "https://pdbsnapshots.s3.us-west-2.amazonaws.com/20260101/pub/pdb/data/structures/divided/mmCIF/ig/6ig1.cif.gz",
+   "sha256": "7c6559f488a2e4df3039e4fc7841d1f245ef4504aa56cc4f47ab5a0d9607ac21",
+   "bytes": 376314
+  },
+  "data/structures/divided/mmCIF/kh/7khi.cif.gz": {
+   "url": "https://pdbsnapshots.s3.us-west-2.amazonaws.com/20260101/pub/pdb/data/structures/divided/mmCIF/kh/7khi.cif.gz",
+   "sha256": "020e0d7b03ab3c5a255b0c741236be93736f44931bb20fe5af20bbdea0a582ee",
+   "bytes": 769013
+  },
+  "data/structures/divided/mmCIF/lu/6lu7.cif.gz": {
+   "url": "https://pdbsnapshots.s3.us-west-2.amazonaws.com/20260101/pub/pdb/data/structures/divided/mmCIF/lu/6lu7.cif.gz",
+   "sha256": "385236416cb8ffac7b5279478a8a665b6e063225c715b8fd9008a7780759364c",
+   "bytes": 80573
+  },
+  "data/structures/divided/mmCIF/m1/1m17.cif.gz": {
+   "url": "https://pdbsnapshots.s3.us-west-2.amazonaws.com/20260101/pub/pdb/data/structures/divided/mmCIF/m1/1m17.cif.gz",
+   "sha256": "f2f436040d63ec645626359cf5330e42565b97b1f7ef3363332a2f75426d759f",
+   "bytes": 79914
+  },
+  "data/structures/divided/mmCIF/pb/3pbl.cif.gz": {
+   "url": "https://pdbsnapshots.s3.us-west-2.amazonaws.com/20260101/pub/pdb/data/structures/divided/mmCIF/pb/3pbl.cif.gz",
+   "sha256": "870cf1794ca8b3a3ad66f863c703bfc719b900b814338af3cab7542d63fa4653",
+   "bytes": 363141
+  },
+  "data/structures/divided/mmCIF/rh/2rh1.cif.gz": {
+   "url": "https://pdbsnapshots.s3.us-west-2.amazonaws.com/20260101/pub/pdb/data/structures/divided/mmCIF/rh/2rh1.cif.gz",
+   "sha256": "271e8eafbccfea86ddf0de2f7952b0c441f36f487a8183201e073358d4e0747c",
+   "bytes": 117457
+  },
+  "data/structures/divided/mmCIF/st/1stp.cif.gz": {
+   "url": "https://pdbsnapshots.s3.us-west-2.amazonaws.com/20260101/pub/pdb/data/structures/divided/mmCIF/st/1stp.cif.gz",
+   "sha256": "dfc2ec2b215b1ae5441487725a094a1ffbf3886b890028206267902f6335fd9e",
+   "bytes": 37224
+  },
+  "data/structures/obsolete/mmCIF/wr/6wrd.cif.gz": {
+   "url": "https://pdbsnapshots.s3.us-west-2.amazonaws.com/20260101/pub/pdb/data/structures/obsolete/mmCIF/wr/6wrd.cif.gz",
+   "sha256": "f5ec51d7f93edd1968c11489d318595d50ea01a5f0410dcb1184e1d3adf3410e",
+   "bytes": 763512
+  },
+  "data/structures/obsolete/mmCIF/yv/5yv4.cif.gz": {
+   "url": "https://pdbsnapshots.s3.us-west-2.amazonaws.com/20260101/pub/pdb/data/structures/obsolete/mmCIF/yv/5yv4.cif.gz",
+   "sha256": "8515267292f73768e87e40175bdeb12e75242883152fa78834a24aa6eecd4683",
+   "bytes": 366459
+  },
+  "sequences/AF013254.1.fa": {
+   "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=nuccore&id=AF013254.1&rettype=fasta",
+   "sha256": "6f2a6b691b1f6ec0b32b073f5bfa9ab7b7868f21d2c7d118eca6714cef08c7b3",
+   "bytes": 15526,
+   "description": "Human respiratory syncytial virus wildtype strain B1, complete genome"
+  },
+  "sequences/KT992094.1.fa": {
+   "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=nuccore&id=KT992094.1&rettype=fasta",
+   "sha256": "ea6115e47bcf35153f9aca851cccb581ebd651ca089c7864ad96be850ef56058",
+   "bytes": 15515,
+   "description": "Human respiratory syncytial virus strain A2, complete genome"
+  },
+  "sequences/NC_003310.1.fa.gz": {
+   "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=nuccore&id=NC_003310.1&rettype=fasta",
+   "sha256": "affac0433c799a8a1684e94bc8cb59728ad4d49e58ec3df9fbb93731b77e64bf",
+   "bytes": 58966,
+   "description": "Monkeypox virus Zaire-96-I-16 (clade I), complete genome"
+  },
+  "sequences/NC_063383.1.fa.gz": {
+   "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=nuccore&id=NC_063383.1&rettype=fasta",
+   "sha256": "04114586795ab938e68606ec54471c47d3145b86ac510c26e1f2f8f648973d05",
+   "bytes": 59024,
+   "description": "Monkeypox virus MPXV-M5312_HM12_Rivers (clade IIb), complete genome"
+  }
+ }
+}

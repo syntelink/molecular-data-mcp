@@ -1,0 +1,18 @@
+{
+  "assay_id": "cdc-2019-ncov-n1",
+  "name": "CDC 2019-nCoV_N1",
+  "target": "SARS-CoV-2",
+  "taxon": "2697049",
+  "gene": "N",
+  "source": "US CDC 2019-Novel Coronavirus (2019-nCoV) Real-Time RT-PCR Diagnostic Panel, Instructions for Use. Oligonucleotide sequences are published by CDC and are in the public domain.",
+  "reference_url": "https://www.cdc.gov/coronavirus/2019-ncov/lab/rt-pcr-panel-primer-probes.html",
+  "oligos": [
+    {"name": "2019-nCoV_N1-F", "role": "forward", "amplicon": "N1", "seq": "GACCCCAAAATCAGCGAAAT"},
+    {"name": "2019-nCoV_N1-R", "role": "reverse", "amplicon": "N1", "seq": "TCTGGTTACTGCCAGTTGAATCTG"},
+    {"name": "2019-nCoV_N1-P", "role": "probe", "amplicon": "N1", "seq": "ACCCCGCATTACGTTTGGTGGACC"}
+  ],
+  "notes": [
+    "Shipped as a worked example so the server is useful out of the box.",
+    "These are the published CDC sequences; they are not any company's proprietary panel."
+  ]
+}
