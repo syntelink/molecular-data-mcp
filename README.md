@@ -1,15 +1,15 @@
 # molecular-data-mcp
 
-Deterministic, provenance-stamped MCP tools that let Claude check whether a PCR
-assay still detects what it is supposed to detect.
+Deterministic, provenance-stamped MCP tools over diagnostic assays, protein
+structures and small molecules.
 
-It is built for three jobs that IVD teams already do: in-silico inclusivity
-screening for a submission, monthly variant monitoring after launch, and
-placing a new mutation on a protein structure. Every answer carries where its
-data came from, what rules were applied, and what the result is not allowed to
-claim.
+It is built for jobs that IVD and structural biology teams already do:
+in-silico inclusivity screening for a submission, monthly variant monitoring
+after launch, and looking up what the PDB and the Chemical Component Dictionary
+actually say. Every answer carries where its data came from, what rules were
+applied, and what the result is not allowed to claim.
 
-Status: **v0.1**. Four tools, 39 tests, works offline out of the box.
+Status: **v0.1**. Twelve tools, 55 tests, works entirely offline out of the box.
 
 Built and maintained by [Syntelink](https://syntelink.com).
 
@@ -84,21 +84,54 @@ oligo             role        match%  worst dTm  top reason
 The bundled genome set is **synthetic**: eleven records built around the
 published CDC N1 binding sites so the demo exercises every path offline. It
 says nothing about any real virus population. Point `--genome-set` at your own
-FASTA, or at NCBI, for real work.
+FASTA, or at NCBI, for real work. Four real reference genomes ship too, pinned
+by SHA-256: `NC_003310.1` and `NC_063383.1` (mpox), `KT992094.1` and
+`AF013254.1` (RSV).
 
 ## The tools
+
+**Assay tools**
 
 | Tool | Answers | Needs network |
 | --- | --- | --- |
 | `check_inclusivity` | Do these oligos still match the genomes they should? | only for `ncbi:` genome sets |
 | `check_exclusivity` | Would they also amplify organisms they should not? | only for `ncbi:` genome sets |
-| `validate_criteria` | Is this threshold something the user actually gave us? | no |
-| `map_mutation_to_structure` | Where does this mutation sit on the sequence and on covering structures? | yes (experimental in v0.1) |
-| `list_resources` | What assays and genome sets are available here? | no |
+| `oligo_check` | Where does one primer bind one sequence, and with what mismatches? | no |
+| `validate_criteria` | Is this threshold one the user actually gave us? | no |
+
+**Structure and chemistry tools**, over a pinned RCSB PDB snapshot (20260101)
+
+| Tool | Answers | Needs network |
+| --- | --- | --- |
+| `pdb_entry` | Method, resolution, chains, organisms, UniProt refs, ligands, and whether the entry is obsolete | no, for bundled entries |
+| `pdb_chain_sequence` | A chain's sequence and how its numbering maps to UniProt | no, for bundled entries |
+| `pdb_binding_site` | Residues within a cutoff of a bound ligand | no, for bundled entries |
+| `ligand_lookup` | A chemical component: formula, weight, descriptors, computed properties | no |
+| `molecule_properties` | RDKit descriptors of a SMILES, with definitions | no |
+| `molecule_compare` | Are two SMILES the same compound, and how similar | no |
+| `map_mutation_to_structure` | A mutation placed on sequence and covering structures, via UniProt and SIFTS | yes (experimental) |
+| `list_resources` | What assays, genome sets and data modes are available here | no |
 
 Genome sets are given as `bundled:<name>`, `file:<path>` (a FASTA file or a
 directory of them) or `ncbi:<taxon>` (needs the
 [NCBI datasets CLI](https://www.ncbi.nlm.nih.gov/datasets/docs/v2/command-line-tools/)).
+
+## Where the data comes from
+
+Structural answers read a **pinned RCSB PDB weekly snapshot**, not the live
+archive, so a result reproduces later. Three modes, set with
+`MOLECULAR_DATA_SOURCE`:
+
+- `fixtures` (default): files committed under `fixtures/`, each listed in
+  `fixtures/MANIFEST.json` with its SHA-256 and checked on every read. Fully
+  offline. An ID that is not committed raises a clear error rather than falling
+  back to the network.
+- `snapshot`: the same pinned snapshot from the AWS Open Data bucket, fetched on
+  demand and cached. Any PDB ID, still reproducible.
+- `live`: the current archive. Freshest, and the provenance block says the
+  result is not reproducible.
+
+A tampered fixture is refused, and there is a test for it.
 
 ## How the scoring works
 
@@ -166,20 +199,45 @@ Read [SAFETY.md](SAFETY.md). Short version: read-only access to public
 databases, no sequence design of any kind, and results framed as predictions
 that need wet-lab confirmation.
 
+## Evaluation
+
+`evals/` holds 40 questions with gold answers computed from the pinned data, not
+written by hand: PDB entry facts, obsolete entries, chemistry, binding sites and
+oligo mismatches. `evals/run_eval.py` asks the same model each question twice,
+once with these tools over a real stdio connection to this server and once with
+no tools, and grades by script. There is no LLM judge.
+
+Abstaining is scored separately from being wrong, so a change that made Claude
+more confident without making it more correct shows up as a regression.
+
+```bash
+export ANTHROPIC_API_KEY=...
+python evals/run_eval.py --limit 5 --arms tools   # smoke test
+python evals/run_eval.py                          # both arms, all 40
+```
+
+Results land in `evals/results/<timestamp>/` with a summary, per-question rows
+and full transcripts. Gold answers are rebuilt with `python evals/build_gold.py`.
+
+One cross-check worth knowing: the six oligo questions had their gold answers
+computed by an earlier, independent implementation of the scanner. The engine in
+`src/molecular_data_mcp/engine/` agrees with all six, including the plus-strand
+coordinate.
+
 ## Development
 
 ```bash
 pip install -e ".[dev]"
-pytest          # 39 tests, all offline
+pytest          # 55 tests, all offline
 ruff check .
-python scripts/make_fixtures.py   # rebuild the synthetic demo set
+python scripts/make_fixtures.py   # rebuild the synthetic demo genome set
+python scripts/build_fixtures.py  # rebuild the pinned PDB fixtures (needs network)
 ```
 
 ## Roadmap
 
-v0.2 widens it beyond IVD: `get_structure`, `search_structures`, `get_protein`
-and `compute_properties`, plus IEDB epitope lookup in
-`map_mutation_to_structure`, and an evaluation comparing Claude's accuracy with
-and without the tools.
+v0.2: IEDB epitope lookup in `map_mutation_to_structure`, a published eval
+result in this README, and IVD questions added to the eval set alongside the
+structural ones.
 
-MIT licensed. Not affiliated with CDC, NCBI, RCSB, UniProt or EMBL-EBI.
+MIT licensed. Not affiliated with CDC, NCBI, RCSB, wwPDB, UniProt or EMBL-EBI.

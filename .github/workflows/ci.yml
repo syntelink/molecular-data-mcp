@@ -23,6 +23,10 @@ jobs:
         run: pytest -q
       - name: The bundled demo still runs
         run: python scripts/demo.py
+      - name: Gold eval answers still reproduce from the pinned fixtures
+        run: |
+          python evals/build_gold.py --out /tmp/questions.jsonl
+          diff -u evals/questions.jsonl /tmp/questions.jsonl
       - name: The synthetic fixtures are reproducible
         run: |
           python scripts/make_fixtures.py

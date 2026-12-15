@@ -83,14 +83,29 @@ def _read_text(path: Path) -> str:
     return path.read_text()
 
 
-def list_bundled() -> list[str]:
+def _bundled_paths() -> dict[str, Path]:
+    """Bundled genome sets: the demo sets, plus the pinned reference sequences.
+
+    The reference sequences under ``fixtures/sequences`` are real records listed
+    in ``fixtures/MANIFEST.json`` with their SHA-256, so a scan against one is
+    reproducible.
+    """
+    paths: dict[str, Path] = {}
     if not BUNDLED_ROOT.exists():
-        return []
-    return sorted(p.stem for p in BUNDLED_ROOT.glob("*.fasta"))
+        return paths
+    for pattern in ("*.fasta", "sequences/*.fa", "sequences/*.fa.gz"):
+        for path in sorted(BUNDLED_ROOT.glob(pattern)):
+            name = path.name.split(".fa")[0]
+            paths.setdefault(name, path)
+    return paths
+
+
+def list_bundled() -> list[str]:
+    return sorted(_bundled_paths())
 
 
 def _load_bundled(name: str) -> tuple[list[Genome], SourceRecord]:
-    path = BUNDLED_ROOT / f"{name}.fasta"
+    path = _bundled_paths().get(name, BUNDLED_ROOT / f"{name}.fasta")
     if not path.exists():
         raise GenomeSetError(
             f"no bundled genome set called {name!r}; available: {', '.join(list_bundled()) or 'none'}"
@@ -100,6 +115,8 @@ def _load_bundled(name: str) -> tuple[list[Genome], SourceRecord]:
     note = ""
     if meta_path.exists():
         note = json.loads(meta_path.read_text()).get("note", "")
+    elif path.parent.name == "sequences":
+        note = "pinned reference sequence; see fixtures/MANIFEST.json for its source and SHA-256"
     return genomes, SourceRecord(
         name=f"bundled:{name}",
         query=str(path.name),

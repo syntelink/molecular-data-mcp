@@ -12,6 +12,7 @@ from typing import Any
 
 from mcp.server.mcpserver import MCPServer
 
+from .moldata import chem, oligo, pdb, sources
 from .sources.genomes import GenomeSetError, list_bundled
 from .tools.assays import AssayError, list_assays
 from .tools.criteria import validate_criteria as _validate_criteria
@@ -46,6 +47,15 @@ def list_resources() -> str:
         {
             "assays": list_assays(),
             "bundled_genome_sets": list_bundled(),
+            "structural_data": {
+                "source_mode": sources.mode(),
+                "snapshot": sources.SNAPSHOT,
+                "note": (
+                    "PDB and ligand tools read a pinned RCSB snapshot. In the default fixtures mode only "
+                    "the entries committed to this repository are available; set MOLECULAR_DATA_SOURCE="
+                    "snapshot for any entry from the same pinned snapshot, or live for the current archive."
+                ),
+            },
             "genome_set_formats": {
                 "bundled:<name>": "ships with this package, works offline",
                 "file:<path>": "a FASTA file or a directory of them on this machine",
@@ -158,6 +168,124 @@ def map_mutation_to_structure(uniprot_accession: str, mutation: str, max_structu
             max_structures=max_structures,
         ),
         indent=2,
+    )
+
+
+def _structural(call, *args) -> dict:
+    """Run a structural or chemical tool, turning an expected failure into a result."""
+    try:
+        return call(*args)
+    except sources.NotInFixtures as error:
+        return {
+            "error": (
+                f"{error} is not in the offline fixtures. Set MOLECULAR_DATA_SOURCE=snapshot for the "
+                "same pinned snapshot over the network, or live for the current archive."
+            ),
+            "kind": "not_in_fixtures",
+            "source_mode": sources.mode(),
+        }
+    except sources.NotFound as error:
+        return {"error": str(error), "kind": "not_found", "source_mode": sources.mode()}
+    except ValueError as error:
+        return {"error": str(error), "kind": "invalid_input"}
+
+
+@mcp.tool()
+def pdb_entry(pdb_id: str) -> str:
+    """Metadata for one PDB entry, read from its mmCIF file.
+
+    Returns status (CURRENT or OBSOLETE, with its successor), title, experimental
+    method, resolution in angstroms and which mmCIF field it came from, the
+    deposition, release and revision dates, every entity with its chains, length,
+    source organism and UniProt cross-references, and the ligand components present.
+
+    A field the file does not carry comes back as null with the reason in notes. It
+    is never filled in from memory. An obsolete entry is reported as obsolete rather
+    than silently answered from its successor.
+    """
+    return json.dumps(_structural(pdb.entry, pdb_id), indent=2)
+
+
+@mcp.tool()
+def pdb_chain_sequence(pdb_id: str, chain: str) -> str:
+    """Canonical one-letter sequence of a polymer chain, by author chain ID such as 'A'.
+
+    Includes the residue ranges that align to its UniProt or other reference
+    sequence, which is what you need before trusting any residue number: author
+    numbering and UniProt numbering often differ.
+
+    This is the sequence the entry declares, not the residues actually resolved in
+    the density, so it cannot tell you whether a given residue was observed.
+    """
+    return json.dumps(_structural(pdb.chain_sequence, pdb_id, chain), indent=2)
+
+
+@mcp.tool()
+def pdb_binding_site(pdb_id: str, ligand_id: str, cutoff_angstrom: float = 4.0) -> str:
+    """Residues with any heavy atom within a cutoff of a bound ligand, in author numbering.
+
+    Covers every copy of the ligand in model 1, with the closest distance per
+    residue. ligand_id is the PDB chemical component ID, such as STI or HEM.
+
+    Proximity in one crystal structure is not a functional claim: it does not show
+    that a residue matters for binding or that a mutation there changes activity.
+    """
+    return json.dumps(_structural(pdb.binding_site, pdb_id, ligand_id, cutoff_angstrom), indent=2)
+
+
+@mcp.tool()
+def ligand_lookup(ligand_id: str) -> str:
+    """A PDB chemical component from the wwPDB Chemical Component Dictionary.
+
+    Name, formula, formula weight, charge, release status, SMILES and InChI
+    descriptors, plus RDKit properties computed from that SMILES. Nothing is
+    recalled; the RDKit version is in the provenance because descriptor
+    implementations change between releases.
+    """
+    return json.dumps(_structural(chem.ligand, ligand_id), indent=2)
+
+
+@mcp.tool()
+def molecule_properties(smiles: str) -> str:
+    """RDKit properties of a molecule given as SMILES.
+
+    Canonical SMILES, InChIKey, formula, molecular weight, exact mass, Lipinski
+    donors and acceptors, rotatable bonds, TPSA, Crippen cLogP, rings,
+    stereocentres and Rule-of-5 violations, each with its definition.
+
+    These are computed descriptors, not measurements: cLogP in particular is an
+    estimate and should not be quoted as an experimental value.
+    """
+    return json.dumps(_structural(chem.properties, smiles), indent=2)
+
+
+@mcp.tool()
+def molecule_compare(smiles_a: str, smiles_b: str) -> str:
+    """Whether two SMILES are the same compound, and how similar they are.
+
+    Compares InChIKey for identity, connectivity ignoring stereochemistry, and
+    Tanimoto similarity on Morgan radius-2 fingerprints. A Tanimoto score is not a
+    statement about biological activity.
+    """
+    return json.dumps(_structural(chem.similarity, smiles_a, smiles_b), indent=2)
+
+
+@mcp.tool()
+def oligo_check(oligo_seq: str, target: str, three_prime_window: int = 5, max_mismatches: int = 6) -> str:
+    """Where one primer or probe binds one sequence, ungapped, on both strands.
+
+    Use this for a single oligo against a single record, when you need the
+    coordinates. For a whole panel against many genomes, use check_inclusivity
+    instead; both run the same scanner, so they cannot disagree.
+
+    target is a raw sequence or a pinned reference accession: NC_003310.1 and
+    NC_063383.1 (mpox), KT992094.1 and AF013254.1 (RSV).
+
+    It reports where an oligo could bind. It does not tell you whether the assay
+    works: that depends on the rules you apply and, in the end, on the bench.
+    """
+    return json.dumps(
+        _structural(oligo.check, oligo_seq, target, three_prime_window, max_mismatches), indent=2
     )
 
 
