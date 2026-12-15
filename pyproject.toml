@@ -35,8 +35,8 @@ eval = ["anthropic>=2.20"]
 molecular-data-mcp = "molecular_data_mcp.server:main"
 
 [project.urls]
-Homepage = "https://github.com/consultvgr/molecular-data-mcp"
-Issues = "https://github.com/consultvgr/molecular-data-mcp/issues"
+Homepage = "https://github.com/Syntelink/molecular-data-mcp"
+Issues = "https://github.com/Syntelink/molecular-data-mcp/issues"
 Maintainer = "https://syntelink.com"
 
 [tool.hatch.build.targets.wheel]

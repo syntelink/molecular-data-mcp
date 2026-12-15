@@ -59,7 +59,7 @@ inclusivity and tell me which oligo is weakest."*
 ## Try it without Claude
 
 ```bash
-git clone https://github.com/consultvgr/molecular-data-mcp
+git clone https://github.com/Syntelink/molecular-data-mcp
 cd molecular-data-mcp
 pip install -e ".[dev]"
 python scripts/demo.py
