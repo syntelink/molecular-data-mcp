@@ -56,6 +56,32 @@ Claude Desktop, in `claude_desktop_config.json`:
 Then ask: *"Using the bundled CDC N1 assay and the demo genome set, check
 inclusivity and tell me which oligo is weakest."*
 
+### With a local model instead of Claude
+
+The server speaks plain MCP over stdio, so it is not tied to Claude. Any MCP
+client can launch it, including ones that run open-weight models on your own
+machine. Nothing leaves the machine except the server's own lookups to public
+databases, and none at all with `MOLDATA_SOURCE=fixtures`.
+
+LM Studio (0.3.17 or later), in `mcp.json` (Program tab, Install, Edit mcp.json):
+
+```json
+{
+  "mcpServers": {
+    "molecular-data": {
+      "command": "uvx",
+      "args": ["molecular-data-mcp"]
+    }
+  }
+}
+```
+
+Pick a model that supports tool calling (for example Qwen3, Llama 3.1 or later,
+Mistral Small, gpt-oss). Small models call tools less reliably, so check the
+`provenance` block in each result rather than trusting the prose. To measure how
+a given local model does with and without the tools, run the eval against it
+(see [Evaluation](#evaluation)).
+
 ## Try it without Claude
 
 ```bash
@@ -207,7 +233,7 @@ oligo mismatches. `evals/run_eval.py` asks the same model each question twice,
 once with these tools over a real stdio connection to this server and once with
 no tools, and grades by script. There is no LLM judge.
 
-Abstaining is scored separately from being wrong, so a change that made Claude
+Abstaining is scored separately from being wrong, so a change that made the model
 more confident without making it more correct shows up as a regression.
 
 ```bash
@@ -215,6 +241,25 @@ export ANTHROPIC_API_KEY=...
 python evals/run_eval.py --limit 5 --arms tools   # smoke test
 python evals/run_eval.py                          # both arms, all 40
 ```
+
+The same eval runs against a local or self-hosted model through any
+OpenAI-compatible endpoint: Ollama, LM Studio, vLLM, llama.cpp's `llama-server`,
+LocalAI, or a gateway such as OpenRouter. No API key or extra package is needed
+for a local server.
+
+```bash
+ollama pull qwen3:32b
+python evals/run_eval.py --provider openai --model qwen3:32b          # Ollama, http://localhost:11434/v1
+python evals/run_eval.py --provider openai --model <model id> \
+    --base-url http://localhost:1234/v1                                # LM Studio
+python evals/run_eval.py --provider openai --model <model id> \
+    --base-url http://localhost:8000/v1 --concurrency 8                # vLLM
+```
+
+`--base-url` and `--api-key` also read `LOCAL_LLM_BASE_URL` and
+`LOCAL_LLM_API_KEY`. Both providers use the same system prompt, the same MCP
+tools over stdio and the same grader, so their numbers are directly comparable.
+`--effort` applies to Claude only. Each result row records the provider and model.
 
 Results land in `evals/results/<timestamp>/` with a summary, per-question rows
 and full transcripts. Gold answers are rebuilt with `python evals/build_gold.py`.
@@ -228,7 +273,7 @@ coordinate.
 
 ```bash
 pip install -e ".[dev]"
-pytest          # 55 tests, all offline
+pytest          # 58 tests, all offline
 ruff check .
 python scripts/make_fixtures.py   # rebuild the synthetic demo genome set
 python scripts/build_fixtures.py  # rebuild the pinned PDB fixtures (needs network)
