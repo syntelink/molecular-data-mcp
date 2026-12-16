@@ -236,7 +236,12 @@ no tools, and grades by script. There is no LLM judge.
 Abstaining is scored separately from being wrong, so a change that made the model
 more confident without making it more correct shows up as a regression.
 
+Install the package into a virtual environment first. The eval launches the
+server from that environment.
+
 ```bash
+python3 -m venv .venv && source .venv/bin/activate
+pip install -e ".[eval]"     # Claude; plain `pip install -e .` is enough for a local model
 export ANTHROPIC_API_KEY=...
 python evals/run_eval.py --limit 5 --arms tools   # smoke test
 python evals/run_eval.py                          # both arms, all 40
@@ -248,6 +253,7 @@ LocalAI, or a gateway such as OpenRouter. No API key or extra package is needed
 for a local server.
 
 ```bash
+source .venv/bin/activate    # the same environment as above
 ollama pull qwen3:32b
 python evals/run_eval.py --provider openai --model qwen3:32b          # Ollama, http://localhost:11434/v1
 python evals/run_eval.py --provider openai --model <model id> \
