@@ -267,6 +267,52 @@ python evals/run_eval.py --provider openai --model <model id> \
 tools over stdio and the same grader, so their numbers are directly comparable.
 `--effort` applies to Claude only. Each result row records the provider and model.
 
+### Results
+
+Both runs use the same 40 questions, the pinned fixtures and the script grader.
+
+| Model | Arm | Correct | Wrong answer | Answer not parseable | Not answered | Server error |
+|---|---|---|---|---|---|---|
+| Claude Opus 5.5 (effort medium) | no tools | 23 | 1 | 0 | 16 | 0 |
+| Claude Opus 5.5 (effort medium) | tools | **39** | 1 | 0 | 0 | 0 |
+| Qwen3 32B, local | no tools | 5 | 20 | 5 | 8 | 2 |
+| Qwen3 32B, local | tools | **35** | 0 | 2 | 0 | 3 |
+
+| Category (n) | Claude, no tools | Claude, tools | Qwen3 32B, no tools | Qwen3 32B, tools |
+|---|---|---|---|---|
+| PDB entry facts (15) | 13 | 15 | 1 | 13 |
+| Obsolete entries (2) | 0 | 2 | 0 | 2 |
+| Binding sites (6) | 0 | 6 | 0 | 5 |
+| Chemistry (11) | 10 | 10 | 4 | 9 |
+| Oligo mismatches (6) | 0 | 6 | 0 | 6 |
+
+The tools add 16 correct answers for Claude and 30 for a 32B open-weight model
+running locally, which brings the local model to within four answers of the
+frontier one. With tools, Qwen3 gave no wrong answers, and Claude's one wrong
+answer came from a badly worded question (below).
+
+What the misses are:
+
+- **Qwen3, tools arm, 3 server errors.** The local server rejected those prompts
+  (1M17 binding site, STI and MK1 formula weights) because they did not fit in
+  GPU memory. The model never answered, so they are not counted as wrong. With
+  more memory or a smaller context they would likely pass.
+- **Qwen3, tools arm, 2 not parseable** (3ERT and 3PBL ligand questions). The
+  model called the right tool but did not end with the required JSON answer
+  block. That is a real instruction-following gap in a smaller model.
+- **Qwen3, no tools arm, 2 server errors** on binding-site questions, for the same
+  memory reason.
+- **Claude, 1 wrong in each arm.** Both said 8 Lipinski acceptors for imatinib
+  where RDKit says 7, because the question glossed acceptors as "count of N and
+  O atoms" (NOCount is 8). The wording is fixed. The Qwen3 run used the fixed
+  wording and the Claude run did not.
+- Claude's "not answered" count includes 4 oligo questions that were policy
+  refusals rather than abstentions.
+
+Claude: Dec 15 2026, Anthropic API. Qwen3 32B (`qwen3:32b`): Dec 16 2026,
+served locally through an OpenAI-compatible endpoint on a Mac. Each is one run,
+so treat differences of one or two answers as noise.
+
 Results land in `evals/results/<timestamp>/` with a summary, per-question rows
 and full transcripts. Gold answers are rebuilt with `python evals/build_gold.py`.
 
@@ -287,8 +333,7 @@ python scripts/build_fixtures.py  # rebuild the pinned PDB fixtures (needs netwo
 
 ## Roadmap
 
-v0.2: IEDB epitope lookup in `map_mutation_to_structure`, a published eval
-result in this README, and IVD questions added to the eval set alongside the
-structural ones.
+v0.2: IEDB epitope lookup in `map_mutation_to_structure`, and IVD questions
+added to the eval set alongside the structural ones.
 
 MIT licensed. Not affiliated with CDC, NCBI, RCSB, wwPDB, UniProt or EMBL-EBI.
