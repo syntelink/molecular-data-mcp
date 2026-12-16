@@ -1,7 +1,9 @@
 # Evaluation (v0.2)
 
 The plan: 40 questions drawn from real IVD jobs, each with a gold answer a
-script can check, asked of the same Claude model with and without these tools.
+script can check, asked of the same model with and without these tools. The model is Claude by
+default, or any local or self-hosted model behind an OpenAI-compatible endpoint
+(`run_eval.py --provider openai`, see `local_llm.py`).
 
 Question kinds, 10 each:
 
